@@ -1,0 +1,93 @@
+{
+  "realm": "test-fed-auth",
+  "enabled": true,
+  "displayName": "Test Federated Auth for Foobar Family",
+  "displayNameHtml": "<b>Test Federated Auth for Foobar Family</b>",
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+
+  "clients": [
+    {
+      "clientId": "my-jwt-auth",
+      "name": "My JWT Auth",
+      "description": "My Django JWT Auth application",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "change-me-in-production1",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "redirectUris": [
+        "http://localhost:10040/*"
+      ],
+      "webOrigins": [
+        "http://localhost:10040"
+      ],
+      "protocol": "openid-connect",
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:10040/*"
+      }
+    },
+      {
+      "clientId": "test-gaidar-user-hub",
+      "name": "Test Gaidar User Hub",
+      "description": "Test Gaidar User Hub application",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "change-me-in-production2",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "redirectUris": [
+        "http://localhost:20000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:20000"
+      ],
+      "protocol": "openid-connect",
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:20000/*"
+      }
+    }  
+  ],
+
+  "users": [
+    {
+      "username": "mytestuser",
+      "email": "mytestuser@myjwt.foobar.com",
+      "firstName": "Frida",
+      "lastName": "Kahlo",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "testpassword1",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "mygaidaruser",
+      "email": "mygaidaruser@search.foobar.com",
+      "firstName": "Magdalena",
+      "lastName": "Rivera",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "testpassword2",
+          "temporary": false
+        }
+      ]
+    }    
+  ]
+}
